@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1b2026">
+<title>David Benezra — Gameplay programmer, Unreal Engine and Unity</title>
+<meta name="description" content="Portfolio of David Benezra, a game development student building gameplay, abilities and enemies in Unreal Engine and Unity.">
+<meta name="author" content="David Benezra">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="David Benezra">
+<meta property="og:title" content="David Benezra — Gameplay programmer, Unreal Engine and Unity">
+<meta property="og:description" content="Portfolio of David Benezra, a game development student building gameplay, abilities and enemies in Unreal Engine and Unity.">
+<meta property="og:image" content="https://gitser0hub.github.io/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="David Benezra, gameplay programmer in Unreal Engine and Unity">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="David Benezra — Gameplay programmer, Unreal Engine and Unity">
+<meta name="twitter:description" content="Portfolio of David Benezra, a game development student building gameplay, abilities and enemies in Unreal Engine and Unity.">
+<meta name="twitter:image" content="https://gitser0hub.github.io/assets/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "David Benezra", "jobTitle": "Gameplay programmer", "description": "Portfolio of David Benezra, a game development student building gameplay, abilities and enemies in Unreal Engine and Unity.", "knowsAbout": ["Unreal Engine", "Unity", "C++", "C#", "Gameplay programming"], "sameAs": ["https://github.com/GitSer0Hub", "https://www.linkedin.com/in/david-benezra-cuevas-3756a6330/", "https://ser0killah.itch.io"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--head:"Archivo",system-ui,sans-serif;--body:"Source Serif 4",Georgia,serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4.5rem);scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.65 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bgA);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-5rem;z-index:30;padding:.6rem 1rem;background:var(--accent);color:var(--on);font:700 1rem var(--head)}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + .5rem)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:1rem;padding:.55rem 1rem;background:var(--bgA);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);font-family:var(--head)}
+.brand{font-weight:800;font-stretch:125%;text-decoration:none;font-size:1.1rem}
+.top nav{margin-left:auto;overflow-x:auto}
+.top ul{display:flex;gap:.2rem;margin:0;padding:0;list-style:none;white-space:nowrap}
+.top nav a{display:block;padding:.5rem .65rem;border-radius:4px;font-size:.9rem;font-weight:600;text-decoration:none}
+.top nav a:hover{background:var(--soft)}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+section{padding:4.5rem 0;border-top:1px solid var(--rule)}
+h2{margin:0 0 2rem;font:800 clamp(1.8rem,4.5vw,2.75rem)/1.05 var(--head);font-stretch:125%;letter-spacing:-.01em}
+.split{display:grid;gap:1rem}
+@media(min-width:900px){.split{grid-template-columns:14rem 1fr;gap:3rem}}
+.hero{position:relative;isolation:isolate;padding:4rem 0 4.5rem;border:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.45;background:linear-gradient(var(--rule) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.hero .wrap{display:grid;gap:2.5rem}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.35fr 1fr;align-items:end}}
+h1{margin:0;font:800 clamp(2.8rem,10vw,5.75rem)/.95 var(--head);font-stretch:125%;letter-spacing:-.02em}
+.sel{position:relative;display:inline-block;padding:.08em .14em .12em;border:2px solid var(--accent)}
+.sel::before,.sel::after{content:"";position:absolute;width:.7rem;height:.7rem;background:var(--bg);border:2px solid var(--accent)}
+.sel::before{left:-.45rem;top:-.45rem}.sel::after{right:-.45rem;bottom:-.45rem}
+.role{margin:1.75rem 0 .5rem;font:600 clamp(1.15rem,2.6vw,1.5rem)/1.3 var(--head)}
+.value{max-width:34rem;margin:0 0 1.75rem;font-size:1.25rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.8rem 1.3rem;border:2px solid var(--ink);border-radius:6px;font:700 1rem var(--head);text-decoration:none}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.btn.p:hover{filter:brightness(1.12)}.btn.s:hover{background:var(--soft)}
+.insp{background:var(--panel);border:1px solid var(--rule);border-radius:3px;font-family:var(--head)}
+.bar{margin:0;padding:.55rem .9rem;background:var(--soft);border-bottom:1px solid var(--rule);font-size:.9rem;font-weight:700}
+.insp dl{margin:0}
+.insp dl div{display:grid;grid-template-columns:6.5rem 1fr;gap:.75rem;padding:.6rem .9rem;border-bottom:1px solid var(--rule);font-size:.95rem}
+.insp dl div:last-child{border:0}
+.insp dt{color:var(--muted)}.insp dd{margin:0;font-weight:600}
+.dot::before{content:"";display:inline-block;width:.55rem;height:.55rem;margin-right:.45rem;border-radius:50%;background:var(--accent)}
+.about p{max-width:40rem;margin:0 0 1.25rem}
+.skills{margin:0}
+.skills div{display:grid;gap:.6rem;padding:1.1rem 0;border-top:1px solid var(--rule)}
+@media(min-width:600px){.skills div{grid-template-columns:11rem 1fr}}
+.skills dt{font:700 1rem var(--head)}.skills dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.chips li{padding:.2rem .7rem;border:1px solid var(--rule);border-radius:99px;background:var(--panel);font:600 .85rem var(--head)}
+.grid{display:grid;gap:1.25rem}
+.card{display:flex;flex-direction:column;overflow:hidden;background:var(--panel);border:1px solid var(--rule);border-radius:3px}
+.shot{display:flex;align-items:flex-end;aspect-ratio:16/9;padding:.75rem;background:var(--g)}
+.shot span{padding:.3rem .6rem;border-radius:3px;background:rgba(10,12,16,.75);color:#fff;font:600 .8rem var(--head)}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.card .body{display:flex;flex:1;flex-direction:column;gap:.75rem;padding:1.25rem}
+.card h3{margin:0;font:800 1.35rem/1.15 var(--head);font-stretch:112%}
+.card p{margin:0;font-size:1rem}.card b{font-family:var(--head)}
+.card .chips li{border-color:transparent;background:var(--soft)}
+.links{display:flex;gap:1.25rem;margin-top:auto;padding-top:.5rem;font:700 .95rem var(--head)}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}
+.card.big{grid-column:1/-1;flex-direction:row}
+.big .shot,.big img{flex:1.2 1 0;min-height:20rem;aspect-ratio:auto;width:auto}
+.big .body{flex:1;padding:2rem}.big h3{font-size:2rem}}
+.tl{margin:0;padding:0;list-style:none;border-left:2px solid var(--rule)}
+.tl li{position:relative;padding:0 0 2rem 1.5rem}
+.tl li::before{content:"";position:absolute;left:-.5rem;top:.35rem;width:.8rem;height:.8rem;border-radius:50%;background:var(--accent)}
+.tl time{display:block;color:var(--muted);font:700 .9rem var(--head)}
+.tl h3{margin:.1rem 0 .25rem;font:700 1.15rem var(--head)}
+.tl p{max-width:36rem;margin:0}
+footer{padding:4rem 0 3rem;background:var(--panel);border-top:1px solid var(--rule)}
+footer h2{margin-bottom:1rem}footer p{max-width:34rem;margin:0 0 1.5rem}
+.mail{display:inline-block;color:var(--accent);font:800 clamp(1.3rem,5.5vw,3rem)/1.1 var(--head);font-stretch:125%;overflow-wrap:anywhere;text-decoration-thickness:3px}
+.social{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:1.5rem 0 3rem;padding:0;list-style:none;font:700 1rem var(--head)}
+.fine{margin:0;color:var(--muted);font:.9rem var(--head)}
+.lang{flex:none;position:relative;display:grid;grid-template-columns:1fr 1fr;width:4.5rem;padding:0;border:1px solid var(--rule);border-radius:99px;background:var(--panel);color:var(--ink);font:700 .8rem var(--head);cursor:pointer}
+.lang span{position:relative;z-index:1;padding:.5rem 0;text-align:center;transition:color .2s}
+.lang::before{content:"";position:absolute;inset:2px auto 2px 2px;width:calc(50% - 2px);border-radius:99px;background:var(--accent);transition:transform .2s}
+.lang span:first-child,.lang[aria-checked="true"] span:last-child{color:var(--on)}
+.lang[aria-checked="true"] span:first-child{color:var(--ink)}
+.lang[aria-checked="true"]::before{transform:translateX(100%)}
+@media(prefers-reduced-motion:reduce){.lang::before,.lang span{transition:none}}
+/* Wii Menu and 3DS Home look. These rules come last and override the ones above. */
+:root{--bg:#1b2026;--bgA:rgba(27,32,38,.92);--panel:#262d34;--ink:#e8edf1;--muted:#a9b3bc;--rule:#3a444e;--accent:#7fd3f7;--on:#0f1b3a;--soft:rgba(111,211,247,.14);--tile:#2d353e;--tile2:#232a31;--ring:#3f7189;--cy1:#7ad6f8;--cy2:#2aa9dc;--cyt:#7fd3f7;--drop:rgba(0,0,0,.5);--head:"M PLUS Rounded 1c",Nunito,system-ui,sans-serif;--body:Nunito,system-ui,sans-serif;color-scheme:dark}
+body{font:400 1.05rem/1.65 var(--body);background:repeating-linear-gradient(0deg,rgba(110,120,130,.07) 0 1px,transparent 1px 3px),var(--bg)}
+section{border-top:0;padding:3.5rem 0}
+h2{color:var(--accent);font-stretch:100%;letter-spacing:0}
+.top{gap:.75rem;padding:.5rem 1rem;border-bottom:2px solid var(--ring);border-radius:0 0 1.5rem 1.5rem;box-shadow:0 6px 14px var(--drop)}
+.brand{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;border:3px solid var(--ring);background:radial-gradient(circle at 50% 25%,var(--tile),var(--tile2));box-shadow:0 2px 5px var(--drop);color:var(--muted);font:800 .95rem var(--head)}
+.top nav a{border-radius:99px;color:var(--muted);font-weight:700}
+.top nav a:hover{background:var(--tile);box-shadow:0 0 0 2px var(--ring);color:var(--ink)}
+/* El nav tiene overflow-x:auto (para hacer scroll en móvil), lo que recortaba el aro del hover con un rectángulo. Este margen interno deja sitio al aro y el margen negativo mantiene el layout igual. */
+.top nav{padding:4px;margin:-4px -4px -4px auto}
+.lang{border:3px solid var(--ring);background:var(--tile2);box-shadow:inset 0 2px 4px var(--drop)}
+.lang::before{background:linear-gradient(var(--cy1),var(--cy2));box-shadow:0 1px 3px var(--drop)}
+.hero::before{opacity:.08;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Crect x='9' y='9' width='78' height='78' rx='20' fill='%23fff'/%3E%3C/svg%3E") 0 0/96px 96px;-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}
+.sel{padding:.12em .3em .16em;border:.09em solid var(--rule);border-radius:.35em;background:var(--tile);color:var(--cyt);box-shadow:0 0 0 .05em var(--tile),0 10px 24px var(--drop)}
+.sel::before,.sel::after{display:none}
+.btn{padding:.7rem 1.6rem;border:3px solid var(--ring);border-radius:99px;background:linear-gradient(var(--tile),var(--tile2));color:var(--muted);font-weight:800;box-shadow:0 3px 8px var(--drop)}
+.btn.s:hover{background:var(--tile);color:var(--ink)}
+.btn.p{background:linear-gradient(var(--cy1),var(--cy2));color:var(--on)}
+.insp{overflow:hidden;border:3px solid var(--ring);border-radius:28px;background:linear-gradient(var(--tile),var(--tile2));box-shadow:0 10px 24px var(--drop)}
+.bar{padding:.6rem 1.1rem;border:0;background:linear-gradient(var(--cy1),var(--cy2));color:var(--on);font-weight:800}
+.insp dl div{padding:.65rem 1.1rem}
+.chips{gap:.6rem}
+.chips li{padding:.3rem .8rem;border:0;border-radius:14px;background:linear-gradient(var(--tile),var(--tile2));color:var(--ink);font-weight:700;box-shadow:0 0 0 2px var(--tile),0 0 0 3px var(--rule),0 3px 6px var(--drop)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.5rem}
+.head h2{margin:0}
+.pager{display:flex;align-items:center;gap:.6rem;flex:none}
+.arr{display:grid;place-items:center;width:2.9rem;height:2.9rem;padding:0;border:3px solid var(--ring);border-radius:50%;background:radial-gradient(circle at 50% 25%,var(--tile),var(--tile2));color:var(--cyt);cursor:pointer;box-shadow:0 3px 8px var(--drop)}
+.arr:hover:not(:disabled){background:var(--tile)}
+.arr:disabled{opacity:.4;cursor:default}
+.arr svg{width:1.15rem;height:1.15rem;fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linejoin:round}
+.dots{display:flex;gap:.4rem;padding:.55rem .9rem;border-radius:99px;background:var(--tile2);box-shadow:inset 0 2px 4px var(--drop)}
+.dots i{width:.55rem;height:.55rem;border-radius:50%;background:var(--rule);transition:background .2s}
+.dots i.on{background:var(--cyt)}
+.grid{position:relative;display:flex;gap:2.5rem;overflow-x:auto;margin:0 -1rem;padding:1rem 1rem 2.25rem;scroll-snap-type:x mandatory;scroll-padding-inline:1rem;scrollbar-width:none;overscroll-behavior-x:contain}
+.grid::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:.65rem;border:0;border-radius:30px;background:linear-gradient(var(--tile),var(--tile2));box-shadow:0 0 0 4px var(--tile),0 0 0 6px var(--rule),0 10px 22px var(--drop)}
+.card .shot,.card img{border-radius:22px}
+.card .body{padding:1rem .75rem .75rem}
+.card h3{color:var(--ink);font-stretch:100%}
+.card b{color:var(--accent)}
+.card .chips li{background:var(--soft);box-shadow:none}
+/* Tags de perspectiva de cámara (First person, Thirdperson, 2D, 3D, 2.5D, Isometric): amarillo pálido */
+.card .chips li.cam{background:rgba(255,231,140,.2);color:#f7e8a6}
+.links a{color:var(--accent)}
+.links .wip{padding:.2rem .75rem;border:1px dashed var(--accent);border-radius:99px;color:var(--accent)}
+.card .pic{position:relative}
+.pic .ver{position:absolute;top:.75rem;right:.75rem;padding:.25rem .65rem;border-radius:99px;background:rgba(10,12,16,.78);color:#ff4d4d;font:700 .8rem var(--head);letter-spacing:.02em;pointer-events:none}
+@media(min-width:1000px){.card .pic{flex:1.4 1 0;align-self:center;min-width:0}
+.card .pic img{width:100%;height:auto}}
+.tl{border-left:4px solid var(--ring)}
+.tl li::before{left:-.65rem;top:.2rem;width:1rem;height:1rem;border:3px solid var(--tile);background:linear-gradient(var(--cy1),var(--cy2));box-shadow:0 0 0 2px var(--ring)}
+footer{margin-top:1rem;border-top:3px solid var(--ring);border-radius:3rem 3rem 0 0;background:linear-gradient(var(--tile),var(--tile2));box-shadow:0 -8px 24px var(--drop)}
+.social a{display:inline-block;padding:.5rem 1.3rem;border:3px solid var(--ring);border-radius:99px;background:linear-gradient(var(--tile),var(--tile2));box-shadow:0 3px 8px var(--drop);text-decoration:none}
+.social a:hover{background:var(--tile)}
+@media(prefers-reduced-motion:reduce){.dots i{transition:none}}
+@media(min-width:1000px){.card{flex-direction:row}
+.card .shot,.card img{flex:1.4 1 0;align-self:center;min-width:0;width:auto;height:auto}
+.card .body{flex:1 1 0;justify-content:center;padding:1.5rem 1.5rem 1.5rem 2rem}
+.card h3{font-size:2rem}.links{margin-top:0}}
+.photo{display:grid;place-items:center;overflow:hidden;width:9.5rem;height:9.5rem;margin:0 0 1.5rem;border:3px solid var(--ring);border-radius:50%;background:radial-gradient(circle at 50% 25%,var(--tile),var(--tile2));box-shadow:0 3px 8px var(--drop);color:var(--muted)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+@media(min-width:900px){.photo{width:11.5rem;height:11.5rem}}
+.photo svg{width:62%;height:62%;fill:currentColor;opacity:.55}
+@media print{:root{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Formas decorativas amarillas y azules, en la línea Wii Menu / 3DS Home. Van detrás del contenido, no reciben clics y no ocupan sitio. */
+body{position:relative}
+main,footer{position:relative;z-index:1}
+.deco{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.sh{--k:1;position:absolute;width:calc(var(--w,var(--s,4rem))*var(--k));height:calc(var(--h,var(--s,4rem))*var(--k));opacity:var(--o,.9);transform:rotate(var(--r,0deg));animation:bob var(--d,10s) ease-in-out var(--dl,0s) infinite}
+.bl{--c1:#7ad6f8;--c2:#2aa9dc}
+.ye{--c1:#ffeb9e;--c2:#f1c53f}
+.f{background:radial-gradient(circle at 32% 22%,rgba(255,255,255,.55),rgba(255,255,255,0) 46%),linear-gradient(var(--c1),var(--c2));box-shadow:0 8px 18px var(--drop),inset 0 -4px 0 rgba(0,0,0,.1)}
+.o{border:calc(var(--bw,.9rem)*var(--k)) solid var(--c2);box-shadow:0 8px 18px var(--drop),inset 0 3px 8px var(--drop)}
+.ci{border-radius:50%}.sq{border-radius:28%}.pi{border-radius:99px}
+.sp{filter:drop-shadow(0 6px 10px var(--drop))}
+.sp path{fill:var(--c1)}
+.dg{background:radial-gradient(circle,var(--c2) 2.5px,transparent 3.5px) 0 0/18px 18px}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(calc(var(--r,0deg) + 6deg))}}
+@media(prefers-reduced-motion:reduce){.sh{animation:none}}
+@media(max-width:700px){.sh{--k:.6}.hide-s{display:none}}
+footer{overflow:hidden}
+footer .wrap{position:relative;z-index:1}
+footer::before,footer::after{content:"";position:absolute;z-index:0;pointer-events:none}
+footer::before{right:-2.5rem;top:-2.5rem;width:9rem;height:9rem;border-radius:50%;background:radial-gradient(circle at 32% 22%,rgba(255,255,255,.55),rgba(255,255,255,0) 46%),linear-gradient(#ffeb9e,#f1c53f);opacity:.35}
+footer::after{left:-3rem;bottom:-3.5rem;width:10rem;height:10rem;border-radius:50%;border:1rem solid #2aa9dc;opacity:.4}
+@media print{.deco{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<div class="deco" aria-hidden="true">
+  <!-- Hero -->
+  <i class="sh bl o ci" style="top:5%;left:-5rem;--s:11rem;--bw:1.1rem;--o:.5;--d:13s"></i>
+  <i class="sh ye f sq" style="top:3.5%;right:3%;--s:4.5rem;--r:14deg;--o:.9;--d:9s;--dl:-2s"></i>
+  <i class="sh bl f ci hide-s" style="top:13%;left:9%;--s:1.8rem;--o:.9;--d:8s;--dl:-4s"></i>
+  <svg class="sh sp ye" viewBox="0 0 24 24" style="top:11%;right:10%;--s:3.2rem;--o:.9;--d:11s;--dl:-1s"><path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5-5.6.7-9.8 4.9-10.5 10.5C11.3 16.9 7.1 12.7 1.5 12 7.1 11.3 11.3 7.1 12 1.5z"/></svg>
+  <!-- About y Skills -->
+  <i class="sh ye o ci" style="top:18%;right:-6rem;--s:13rem;--bw:1.2rem;--o:.4;--d:14s;--dl:-5s"></i>
+  <i class="sh bl f sq hide-s" style="top:22%;left:2%;--s:4.6rem;--r:-12deg;--o:.55;--d:10s;--dl:-3s"></i>
+  <i class="sh bl dg hide-s" style="top:25.5%;right:7%;--w:6rem;--h:5rem;--o:.5;animation:none"></i>
+  <i class="sh bl f pi" style="top:30%;left:-3rem;--w:12rem;--h:3.6rem;--r:-18deg;--o:.5;--d:12s;--dl:-6s"></i>
+  <i class="sh ye f ci" style="top:33%;right:5%;--s:3rem;--o:.9;--d:9s;--dl:-7s"></i>
+  <svg class="sh sp bl" viewBox="0 0 24 24" style="top:38%;right:1.5%;--s:3.6rem;--o:.85;--d:12s;--dl:-2s"><path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5-5.6.7-9.8 4.9-10.5 10.5C11.3 16.9 7.1 12.7 1.5 12 7.1 11.3 11.3 7.1 12 1.5z"/></svg>
+  <i class="sh ye f sq hide-s" style="top:37%;left:6%;--s:2.2rem;--r:18deg;--o:.9;--d:8s;--dl:-1s"></i>
+  <!-- Proyectos -->
+  <i class="sh bl f ci" style="top:45%;left:-8rem;--s:16rem;--o:.3;--d:15s;--dl:-4s"></i>
+  <svg class="sh sp ye" viewBox="0 0 24 24" style="top:55%;left:3%;--s:2.6rem;--o:.9;--d:10s;--dl:-8s"><path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5-5.6.7-9.8 4.9-10.5 10.5C11.3 16.9 7.1 12.7 1.5 12 7.1 11.3 11.3 7.1 12 1.5z"/></svg>
+  <i class="sh ye o ci" style="top:51%;right:-4rem;--s:9rem;--bw:.9rem;--o:.6;--d:13s;--dl:-3s"></i>
+  <i class="sh bl o sq" style="top:59%;right:2%;--s:4rem;--bw:.6rem;--r:12deg;--o:.8;--d:9s;--dl:-5s"></i>
+  <i class="sh ye f pi" style="top:62%;left:-2rem;--w:10rem;--h:3.2rem;--r:-20deg;--o:.7;--d:11s;--dl:-2s"></i>
+  <i class="sh bl f ci hide-s" style="top:66%;left:4%;--s:1.6rem;--o:.9;--d:7s;--dl:-6s"></i>
+  <!-- Experiencia -->
+  <i class="sh ye f ci" style="top:74%;left:-6rem;--s:12rem;--o:.28;--d:15s;--dl:-9s"></i>
+  <svg class="sh sp bl" viewBox="0 0 24 24" style="top:72%;right:6%;--s:3.6rem;--o:.9;--d:11s;--dl:-3s"><path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5-5.6.7-9.8 4.9-10.5 10.5C11.3 16.9 7.1 12.7 1.5 12 7.1 11.3 11.3 7.1 12 1.5z"/></svg>
+  <i class="sh bl o ci" style="top:80%;right:-5rem;--s:10rem;--bw:1rem;--o:.45;--d:14s;--dl:-7s"></i>
+  <i class="sh ye f sq hide-s" style="top:83%;left:4%;--s:3.4rem;--r:-10deg;--o:.9;--d:9s;--dl:-4s"></i>
+  <i class="sh ye dg hide-s" style="top:86%;right:8%;--w:6rem;--h:5rem;--o:.5;animation:none"></i>
+</div>
+<header class="top">
+  <a class="brand" href="#top" aria-label="David Benezra, back to top">DB</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="lang" id="lang" type="button" role="switch" aria-checked="false" aria-label="Español"><span aria-hidden="true">EN</span><span aria-hidden="true">ES</span></button>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="name">
+    <div class="wrap">
+      <div>
+        <div class="photo"><img src="assets/david-benezra.webp" alt="David Benezra" width="320" height="320"></div>
+        <h1 id="name"><span class="sel">David<br>Benezra</span></h1>
+        <p class="role">Gameplay programmer in Unreal Engine and Unity</p>
+        <div class="cta">
+          <a class="btn p" href="#projects">See my projects</a>
+          <a class="btn s" href="mailto:davidbcplay@gmail.com">Email me</a>
+        </div>
+      </div>
+      <div class="insp">
+        <p class="bar">Details</p>
+        <dl>
+          <div><dt>Role</dt><dd>Gameplay programmer</dd></div>
+          <div><dt>Engines</dt><dd>Unreal Engine, Unity</dd></div>
+          <div><dt>Languages</dt><dd>C++, Blueprint, C#</dd></div>
+          <div><dt>Focus</dt><dd>Gameplay, abilities and enemies</dd></div>
+          <div><dt>Status</dt><dd class="dot">Open to internships from April 2027</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap split">
+      <h2 id="about-h">About</h2>
+      <div class="about">
+        <p>I’m a fourth-year game development student. I learned to program through class content and reinforced that learning by taking part in group projects, where I’ve collaborated with other programmers and taken on a leadership role. My passion for development grew as I experienced the satisfaction of seeing a project I’ve dedicated so much time to take shape and become something people can enjoy.</p>
+        <p>I dedicate my time to Unreal and Unity, engines that have taught me important lessons about how systems, codebases and structure work, improving how I use both. I’m looking for an internship to gain experience in a professional environment, as well as to contribute and refine my knowledge.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="wrap split">
+      <h2 id="skills-h">Skills</h2>
+      <dl class="skills">
+        <div><dt>Engines</dt><dd><ul class="chips"><li>Unreal Engine</li><li>Unity</li></ul></dd></div>
+        <div><dt>Languages</dt><dd><ul class="chips"><li>C++</li><li>Blueprint</li><li>C#</li></ul></dd></div>
+        <div><dt>Systems</dt><dd><ul class="chips"><li>UE Gameplay Ability System</li><li>Behavior Tree</li><li>State machines</li><li>Options menu</li></ul></dd></div>
+        <div><dt>Tools</dt><dd><ul class="chips"><li>Git</li><li>Diversion</li><li>Rider</li><li>Visual Studio Code</li><li>Blender</li><li>Photoshop</li></ul></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="projects-h">Projects</h2>
+        <div class="pager">
+          <button class="arr" id="prev" type="button" aria-controls="track" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5 7 12l9 7z"/></svg></button>
+          <span class="dots" id="dots" aria-hidden="true"></span>
+          <button class="arr" id="next" type="button" aria-controls="track" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l9 7-9 7z"/></svg></button>
+        </div>
+      </div>
+      <div class="grid" id="track" tabindex="0" role="group" aria-labelledby="projects-h">
+        <article class="card">
+          <img loading="lazy" decoding="async" src="assets/dont-record.webp" width="1232" height="864" style="height:auto;aspect-ratio:1232/864" alt="DON’T RECORD title screen in bodycam style: a tall, dark monster stands in a dim hospital corridor while a figure watches from the side." data-alt-en="DON’T RECORD title screen in bodycam style: a tall, dark monster stands in a dim hospital corridor while a figure watches from the side." data-alt-es="Pantalla de título de DON’T RECORD con estética bodycam: un monstruo alto y oscuro en un pasillo de hospital en penumbra mientras una figura observa desde un lado.">
+          <div class="body">
+            <h3>DON’T RECORD</h3>
+            <p>First-person horror game made for the 2026 Epic AI MegaJam. You enter an abandoned hospital with only a bodycam while a monster hunts you by sound: restore the power, solve the puzzles, place the three artifacts and escape before it finds you.</p>
+            <p><b>My contribution</b> Programmed everything related to the monster: its behavior, senses and animations.</p>
+            <ul class="chips"><li>Unreal Engine</li><li>C++</li><li>Blueprint</li><li>Behaviour Tree</li><li>Gameplay Ability System</li><li class="cam">3D</li><li class="cam">First person</li></ul>
+            <div class="links"><a href="https://adrianfdez.itch.io/dont-record" rel="noopener">Play on itch.io</a><a href="https://youtu.be/sskFjXItAIM?si=zFXAJ5Jr4uCYcX8d" rel="noopener">Trailer</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <img loading="lazy" decoding="async" src="assets/masked-hell.webp" width="1232" height="693" style="height:auto;aspect-ratio:1232/693" alt="Masked Hell split-screen: two first-person views of a lava-lit dungeon, each player holding a pistol with a purple mask on the wall and the opponent sprite in the distance." data-alt-en="Masked Hell split-screen: two first-person views of a lava-lit dungeon, each player holding a pistol with a purple mask on the wall and the opponent sprite in the distance." data-alt-es="Pantalla dividida de Masked Hell: dos vistas en primera persona de una mazmorra iluminada por lava, cada jugador con una pistola, una máscara morada en la pared y el sprite del rival a lo lejos.">
+          <div class="body">
+            <h3>MASKED HELL</h3>
+            <p>Frantic retro local 1v1 movement shooter set in a deathmatch arena surrounded by molten lava. Out-move your opponent and grab mystic masks that grant tactical power-ups, in a 3D world where characters and objects are 2D sprites that change animation with your viewing angle.</p>
+            <p><b>My contribution</b> Designer, supporting the other team roles: programming, 3D art and level assembly.</p>
+            <ul class="chips"><li>Unity Engine</li><li>C#</li><li>Blender</li><li>Retro</li><li class="cam">FirstPerson</li><li class="cam">3D</li><li class="cam">2D</li></ul>
+            <div class="links"><a href="https://github.com/MrAdriPro/GlobalJam" rel="noopener">Source on GitHub</a><a href="https://ser0killah.itch.io/masked-hell" rel="noopener">Play on itch.io</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="pic">
+            <img loading="lazy" decoding="async" src="assets/prometheus-flame.webp" width="939" height="656" style="height:auto;aspect-ratio:939/656" alt="Early Prometheus Flame prototype: two armored robots fighting on a grey test grid, one swinging a glowing orange sword that leaves a fiery slash trail." data-alt-en="Early Prometheus Flame prototype: two armored robots fighting on a grey test grid, one swinging a glowing orange sword that leaves a fiery slash trail." data-alt-es="Prototipo temprano de Prometheus Flame: dos robots acorazados combatiendo sobre una cuadrícula de pruebas gris, uno blandiendo una espada naranja brillante que deja una estela de fuego.">
+            <span class="ver">Build: Nov 2026</span>
+          </div>
+          <div class="body">
+            <h3>Prometheus Flame</h3>
+            <p>Soulslike where you play a robot from an ancient civilization that fell fighting a god. Humanity now lives in a medieval state while the contained god breaks free and spawns fantasy monsters; fight through humans, magical monsters and robots to defeat it.</p>
+            <p><b>My contribution</b> Designing and programming the entire game over this academic year, as my final degree project.</p>
+            <ul class="chips"><li>Unreal Engine</li><li>C++</li><li>Gameplay Ability System</li><li class="cam">Thirdperson</li><li class="cam">3D</li></ul>
+            <div class="links"><span class="wip">WIP: very early development</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img loading="lazy" decoding="async" src="assets/birth-place.webp" width="1232" height="856" style="height:auto;aspect-ratio:1232/856" alt="Illustration for Birth Place: San José, in a green robe with open hands, floats in the center while two winged figures with halos hold wounded, clawed sheep among dark clouds." data-alt-en="Illustration for Birth Place: San José, in a green robe with open hands, floats in the center while two winged figures with halos hold wounded, clawed sheep among dark clouds." data-alt-es="Ilustración de Birth Place: San José, con túnica verde y las manos abiertas, flota en el centro mientras dos figuras aladas con halo sujetan ovejas heridas y con garras entre nubes oscuras.">
+          <div class="body">
+            <h3>BIRTH PLACE</h3>
+            <p>Top-down action game where San José is preparing the birth place for tonight when something goes wrong and waves of zombie animals try to stop him. Level up, change your stats and beat up zombies to be ready for the birth.</p>
+            <p><b>My contribution</b> Designed the game, led the team and programmed everything related to the stats, their progression and the enemies.</p>
+            <ul class="chips"><li>Unity Engine</li><li>C#</li><li>Dictionary</li><li>Enemies</li><li>Progression</li><li class="cam">2.5D</li><li class="cam">IsometricView</li></ul>
+            <div class="links"><a href="https://github.com/MrAdriPro/XmasJam_2025" rel="noopener">Source on GitHub</a><a href="https://famsky.itch.io/birth-place" rel="noopener">Play on itch.io</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-h">
+    <div class="wrap split">
+      <h2 id="exp-h">Experience</h2>
+      <ol class="tl">
+        <li><time datetime="2026-11">November 2026</time><h3>Epic AI MegaJam 2026, DON’T RECORD</h3><p>Co-designed this bodycam-style horror game and built the monster’s AI to keep the player under constant tension. We used AI only as a minimal helper and combined Fab assets with our own to get a strong atmosphere with solid performance.</p></li>
+        <li><time datetime="2026">2026</time><h3>Best Sound award, EVAD Global Game Jam 2026</h3><p>Designed a 1v1 mobility shooter with 2D characters in a 3D environment, and supported programming, 3D art and level assembly, all in 48 hours of non-stop work.</p></li>
+        <li><time datetime="2025-12">December 2025</time><h3>1st place, EVAD Christmas Game Jam</h3><p>Led and organized the team behind “Birth Place”, made in four and a half days. Through that organizing work, I coordinated the group to keep our isometric 2.5D look cohesive, and I also programmed the enemies, player stats and progression.</p></li>
+        <li><time datetime="2024">2024</time><h3>Best Interpretation of the Theme, EVAD Global Game Jam 2024</h3><p>Led the winning team as leader, designer and programming support over 48 hours, shaping the mechanics to reflect the theme, bubbles, as faithfully as possible.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <a class="mail" href="mailto:davidbcplay@gmail.com">davidbcplay@gmail.com</a>
+    <ul class="social">
+      <li><a href="https://github.com/GitSer0Hub" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/david-benezra-cuevas-3756a6330/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://ser0killah.itch.io" rel="noopener">itch.io</a></li>
+    </ul>
+    <p class="fine">© 2026 David Benezra.</p>
+  </div>
+</footer>
+<script>
+(function(){
+var ES={
+"Skip to content":"Saltar al contenido","About":"Sobre mí","Skills":"Habilidades","Projects":"Proyectos","Experience":"Experiencia","Contact":"Contacto",
+"Gameplay programmer in Unreal Engine and Unity":"Programación de gameplay en Unreal Engine y Unity",
+"See my projects":"Ver mis proyectos","Email me":"Escríbeme","Details":"Detalles",
+"Role":"Rol","Engines":"Motores","Languages":"Lenguajes","Focus":"Enfoque","Status":"Estado",
+"Gameplay programmer":"Programación de gameplay",
+"Gameplay, abilities and enemies":"Gameplay, habilidades y enemigos",
+"Open to internships from April 2027":"Disponible para prácticas a partir de abril de 2027",
+"I’m a fourth-year game development student. I learned to program through class content and reinforced that learning by taking part in group projects, where I’ve collaborated with other programmers and taken on a leadership role. My passion for development grew as I experienced the satisfaction of seeing a project I’ve dedicated so much time to take shape and become something people can enjoy.":"Soy estudiante de cuarto año de desarrollo de videojuegos. Aprendí a programar con los contenidos de clase y reforcé ese aprendizaje participando en proyectos en grupo, donde he colaborado con otros programadores y asumido un rol de líder. Mi pasión por el desarrollo creció al experimentar la satisfacción de ver cómo un proyecto al que he dedicado tanto tiempo toma forma y se convierte en algo que la gente puede disfrutar.",
+"I dedicate my time to Unreal and Unity, engines that have taught me important lessons about how systems, codebases and structure work, improving how I use both. I’m looking for an internship to gain experience in a professional environment, as well as to contribute and refine my knowledge.":"Dedico mi tiempo a Unreal y Unity, motores que me han dado lecciones importantes sobre cómo funcionan los sistemas, las bases de código y la estructura, potenciando mi uso de ambos. Busco prácticas para adquirir experiencia en un entorno profesional, además de aportar y pulir mis conocimientos.",
+"Systems":"Sistemas","Tools":"Herramientas",
+"Behavior Tree":"Behaviour Tree","State machines":"Máquinas de estados","Options menu":"Menú de opciones",
+"Source on GitHub":"Código en GitHub",
+"November 2026":"Noviembre de 2026",
+"Epic AI MegaJam 2026, DON’T RECORD":"Epic AI MegaJam 2026, DON’T RECORD",
+"Co-designed this bodycam-style horror game and built the monster’s AI to keep the player under constant tension. We used AI only as a minimal helper and combined Fab assets with our own to get a strong atmosphere with solid performance.":"Co-diseñé este juego de terror con estética bodycam y creé la inteligencia artificial del monstruo para mantener al jugador en tensión constante. Usamos la IA solo como ayuda mínima y combinamos assets de Fab con otros propios, logrando un ambiente muy conseguido con buen rendimiento.",
+"2026":"2026",
+"Best Sound award, EVAD Global Game Jam 2026":"Premio a mejor sonido, EVAD Global Game Jam 2026",
+"Designed a 1v1 mobility shooter with 2D characters in a 3D environment, and supported programming, 3D art and level assembly, all in 48 hours of non-stop work.":"Diseñé y apoyé en programación, arte 3D y montaje del nivel de un shooter de movilidad 1vs1 con personajes 2D y entorno 3D, creado en 48 horas de trabajo sin descanso.",
+"December 2025":"Diciembre de 2025",
+"1st place, EVAD Christmas Game Jam":"1.er puesto, EVAD Christmas Game Jam",
+"Led and organized the team behind “Birth Place”, made in four and a half days. Through that organizing work, I coordinated the group to keep our isometric 2.5D look cohesive, and I also programmed the enemies, player stats and progression.":"Lideré y organicé al equipo de “Birth Place”, creado en cuatro días y medio. Desde esa labor de organización, coordiné al grupo para cohesionar nuestra estética 2.5D isométrica, y además programé los enemigos, las estadísticas y la progresión del jugador.",
+"2024":"2024",
+"Best Interpretation of the Theme, EVAD Global Game Jam 2024":"Mejor interpretación del tema, EVAD Global Game Jam 2024",
+"Led the winning team as leader, designer and programming support over 48 hours, shaping the mechanics to reflect the theme, bubbles, as faithfully as possible.":"Lideré al equipo ganador como líder, diseñador y apoyo en programación durante 48 horas, ajustando las mecánicas para reflejar lo mejor posible el tema: burbujas.",
+"First-person horror game made for the 2026 Epic AI MegaJam. You enter an abandoned hospital with only a bodycam while a monster hunts you by sound: restore the power, solve the puzzles, place the three artifacts and escape before it finds you.":"Juego de terror en primera persona creado para la Epic AI MegaJam 2026. Entras a un hospital abandonado con solo una bodycam mientras un monstruo te caza por el sonido: restablece la electricidad, resuelve los puzles, coloca los tres artefactos y escapa antes de que te encuentre.",
+"My contribution":"Mi aportación",
+"Programmed everything related to the monster: its behavior, senses and animations.":"Programé todo lo relacionado con el monstruo: su comportamiento, sentidos y animaciones.",
+"Play on itch.io":"Jugar en itch.io","Trailer":"Tráiler",
+"Top-down action game where San José is preparing the birth place for tonight when something goes wrong and waves of zombie animals try to stop him. Level up, change your stats and beat up zombies to be ready for the birth.":"Juego de acción top-down en el que San José prepara el lugar del nacimiento para esta noche, pero algo sale mal y oleadas de animales zombi intentan detenerlo. Sube de nivel, cambia tus estadísticas y machaca zombis para estar listo para el nacimiento.",
+"Designed the game, led the team and programmed everything related to the stats, their progression and the enemies.":"Diseñé el juego, dirigí al grupo y programé todo lo relacionado con las estadísticas, su progresión y los enemigos.",
+"Dictionary":"Diccionario","Enemies":"Enemigos","Progression":"Progresión",
+"First person":"Primera persona",
+"Frantic retro local 1v1 movement shooter set in a deathmatch arena surrounded by molten lava. Out-move your opponent and grab mystic masks that grant tactical power-ups, in a 3D world where characters and objects are 2D sprites that change animation with your viewing angle.":"Movement shooter retro frenético, multijugador local 1v1, ambientado en una arena deathmatch rodeada de lava fundida. Supera en movilidad a tu rival y recoge máscaras místicas que otorgan potenciadores tácticos, en un mundo 3D donde personajes y objetos son sprites 2D que cambian de animación según tu ángulo de visión.",
+"Designer, supporting the other team roles: programming, 3D art and level assembly.":"Diseñador, apoyando al resto de roles del equipo: programación, arte 3D y montaje del escenario.",
+"Soulslike where you play a robot from an ancient civilization that fell fighting a god. Humanity now lives in a medieval state while the contained god breaks free and spawns fantasy monsters; fight through humans, magical monsters and robots to defeat it.":"Soulslike en el que encarnas a un robot de una civilización antigua que cayó luchando contra un dios. La humanidad vive hoy en un estado medieval mientras el dios contenido se libera y crea monstruos de fantasía; ábrete camino entre humanos, monstruos mágicos y robots para derrotarlo.",
+"Designing and programming the entire game over this academic year, as my final degree project.":"Diseñar y programar el juego por completo a lo largo de este año académico, como mi trabajo de fin de grado.",
+"WIP: very early development":"WIP: desarrollo muy temprano",
+"Build: Nov 2026":"Versión: nov 2026"
+};
+var btn=document.getElementById("lang"),meta=document.querySelector('meta[name="description"]'),brand=document.querySelector(".brand"),nav=document.querySelector("nav");
+var items=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,t;
+while(n=w.nextNode()){t=n.nodeValue.trim();if(ES.hasOwnProperty(t))items.push([n,n.nodeValue,n.nodeValue.replace(t,function(){return ES[t]})]);}
+var en={t:document.title,m:meta.content,b:brand.getAttribute("aria-label"),n:nav.getAttribute("aria-label")};
+var es={t:"David Benezra — Programación de gameplay, Unreal Engine y Unity",m:"Portfolio de David Benezra, estudiante de desarrollo de videojuegos que crea gameplay, habilidades y enemigos en Unreal Engine y Unity.",b:"David Benezra, volver arriba",n:"Principal"};
+function set(on){var L=on?es:en;
+items.forEach(function(i){i[0].nodeValue=on?i[2]:i[1];});
+document.title=L.t;meta.content=L.m;brand.setAttribute("aria-label",L.b);nav.setAttribute("aria-label",L.n);
+document.getElementById("prev").setAttribute("aria-label",on?"Proyecto anterior":"Previous project");document.getElementById("next").setAttribute("aria-label",on?"Proyecto siguiente":"Next project");[].forEach.call(document.querySelectorAll("img[data-alt-es]"),function(g){g.alt=on?g.getAttribute("data-alt-es"):g.getAttribute("data-alt-en");});document.documentElement.lang=on?"es":"en";btn.setAttribute("aria-checked",on?"true":"false");}
+var saved=null;try{saved=localStorage.getItem("lang");}catch(e){}
+set(saved?saved==="es":/^es/i.test(navigator.language||""));
+btn.addEventListener("click",function(){var on=btn.getAttribute("aria-checked")!=="true";set(on);try{localStorage.setItem("lang",on?"es":"en");}catch(e){}});
+})();
+</script>
+<script>
+(function(){
+var tr=document.getElementById("track"),cards=[].slice.call(tr.children),dots=document.getElementById("dots"),prev=document.getElementById("prev"),next=document.getElementById("next");
+var pad=parseFloat(getComputedStyle(tr).paddingLeft)||0,sm=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+cards.forEach(function(){dots.appendChild(document.createElement("i"));});
+var target=null,timer;
+function atEnd(){return tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-2;}
+function idx(){if(atEnd())return cards.length-1;var b=0,m=1e9;cards.forEach(function(c,i){var d=Math.abs(c.offsetLeft-pad-tr.scrollLeft);if(d<m){m=d;b=i;}});return b;}
+/* While a button scroll is running, count from its destination so every press moves exactly one project. */
+function cur(){return target===null?idx():target;}
+function upd(){var i=cur();[].forEach.call(dots.children,function(d,j){d.className=j===i?"on":"";});prev.disabled=i===0;next.disabled=i===cards.length-1;}
+function wait(){clearTimeout(timer);timer=setTimeout(function(){target=null;upd();},150);}
+function go(i){target=Math.max(0,Math.min(cards.length-1,i));tr.scrollTo({left:cards[target].offsetLeft-pad,behavior:sm});upd();wait();}
+prev.addEventListener("click",function(){go(cur()-1);});
+next.addEventListener("click",function(){go(cur()+1);});
+tr.addEventListener("scroll",function(){upd();wait();},{passive:true});
+["pointerdown","wheel","keydown"].forEach(function(e){tr.addEventListener(e,function(){target=null;},{passive:true});});
+window.addEventListener("resize",upd);
+upd();
+})();
+</script>
+</body>
+</html>
